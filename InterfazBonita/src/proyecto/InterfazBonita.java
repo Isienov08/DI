@@ -21,13 +21,21 @@ public class InterfazBonita extends javax.swing.JFrame {
      */
     public InterfazBonita() {
         initComponents();
-        ImageIcon iconoOriginal = (ImageIcon) jLabel2.getIcon();
-        Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(
+        ImageIcon icono = (ImageIcon) jLabel4.getIcon();
+        Image imgEscalada = icono.getImage().getScaledInstance(
                 jPanel6.getWidth(),
                 jPanel6.getHeight(),
                 Image.SCALE_SMOOTH
         );
-        jLabel2.setIcon(new ImageIcon(imagenEscalada));
+        jLabel4.setIcon(new ImageIcon(imgEscalada));
+
+        ImageIcon iconoLogo = (ImageIcon) logo.getIcon();
+        Image imgLogoEscalada = iconoLogo.getImage().getScaledInstance(
+                logo.getPreferredSize().width,
+                logo.getPreferredSize().height,
+                Image.SCALE_SMOOTH
+        );
+        logo.setIcon(new ImageIcon(imgLogoEscalada));
     }
 
     int x;//guardar la info de la posicion de la ventana
@@ -51,6 +59,7 @@ public class InterfazBonita extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
@@ -58,10 +67,19 @@ public class InterfazBonita extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
+        Inicio = new javax.swing.JLabel();
+        Usuario = new javax.swing.JLabel();
+        Contraseña = new javax.swing.JLabel();
+        EscritorUsuario = new javax.swing.JTextField();
+        EscritorContraseña = new javax.swing.JPasswordField();
+        BotonInicioOpaco = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jPanel8 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
@@ -115,6 +133,93 @@ public class InterfazBonita extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(0, 0, 0));
         jPanel4.setLayout(new java.awt.GridLayout(1, 2));
+
+        jPanel5.setBackground(new java.awt.Color(0, 0, 0));
+        jPanel5.setLayout(new java.awt.GridBagLayout());
+
+        Inicio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Inicio.setForeground(new java.awt.Color(255, 51, 102));
+        Inicio.setText("INICIAR SESIÓN");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 20, 40);
+        jPanel5.add(Inicio, gridBagConstraints);
+
+        Usuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Usuario.setForeground(new java.awt.Color(255, 51, 102));
+        Usuario.setText("USUARIO");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 5, 40);
+        jPanel5.add(Usuario, gridBagConstraints);
+
+        Contraseña.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Contraseña.setForeground(new java.awt.Color(255, 51, 102));
+        Contraseña.setText("CONTRASEÑA");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 5, 40);
+        jPanel5.add(Contraseña, gridBagConstraints);
+
+        EscritorUsuario.setBackground(new java.awt.Color(255, 204, 255));
+        EscritorUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        EscritorUsuario.setForeground(new java.awt.Color(153, 153, 153));
+        EscritorUsuario.setText("Ingrese su nombre de usuario");
+        EscritorUsuario.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 5));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipady = 14;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 15, 40);
+        jPanel5.add(EscritorUsuario, gridBagConstraints);
+
+        EscritorContraseña.setBackground(new java.awt.Color(255, 204, 255));
+        EscritorContraseña.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        EscritorContraseña.setForeground(new java.awt.Color(153, 153, 153));
+        EscritorContraseña.setText("jpassword");
+        EscritorContraseña.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 5));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipady = 14;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 15, 40);
+        jPanel5.add(EscritorContraseña, gridBagConstraints);
+
+        BotonInicioOpaco.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        BotonInicioOpaco.setText("colorInicio");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.ipadx = 35;
+        gridBagConstraints.ipady = 16;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(25, 40, 0, 40);
+        jPanel5.add(BotonInicioOpaco, gridBagConstraints);
+
+        logo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        logo.setForeground(new java.awt.Color(255, 51, 102));
+        logo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/solo_logo_GP.png"))); // NOI18N
+        logo.setMaximumSize(new java.awt.Dimension(70, 70));
+        logo.setMinimumSize(new java.awt.Dimension(70, 70));
+        logo.setPreferredSize(new java.awt.Dimension(70, 70));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 20, 40);
+        jPanel5.add(logo, gridBagConstraints);
+
         jPanel4.add(jPanel5);
 
         jPanel6.setBackground(new java.awt.Color(51, 255, 204));
@@ -134,6 +239,14 @@ public class InterfazBonita extends javax.swing.JFrame {
         jPanel7.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 100, -1, -1));
 
         jPanel6.add(jPanel7);
+
+        jPanel8.setLayout(new java.awt.BorderLayout());
+
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imagen_lateral_original.png"))); // NOI18N
+        jPanel8.add(jLabel4, java.awt.BorderLayout.CENTER);
+
+        jPanel6.add(jPanel8);
 
         jPanel4.add(jPanel6);
 
@@ -194,9 +307,16 @@ public class InterfazBonita extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel BotonInicioOpaco;
+    private javax.swing.JLabel Contraseña;
+    private javax.swing.JPasswordField EscritorContraseña;
+    private javax.swing.JTextField EscritorUsuario;
+    private javax.swing.JLabel Inicio;
+    private javax.swing.JLabel Usuario;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -204,5 +324,7 @@ public class InterfazBonita extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JLabel logo;
     // End of variables declaration//GEN-END:variables
 }
