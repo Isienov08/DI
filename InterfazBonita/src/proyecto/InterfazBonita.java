@@ -5,8 +5,12 @@
 package proyecto;
 
 import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
 import java.awt.Image;
+import java.io.InputStream;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -21,6 +25,7 @@ public class InterfazBonita extends javax.swing.JFrame {
      */
     public InterfazBonita() {
         initComponents();
+        aplicarFuentes();
         ImageIcon icono = (ImageIcon) jLabel4.getIcon();
         Image imgEscalada = icono.getImage().getScaledInstance(
                 jPanel6.getWidth(),
@@ -36,10 +41,72 @@ public class InterfazBonita extends javax.swing.JFrame {
                 Image.SCALE_SMOOTH
         );
         logo.setIcon(new ImageIcon(imgLogoEscalada));
+
+        setBotonActivo(false);
     }
 
     int x;//guardar la info de la posicion de la ventana
     int y;
+
+    /*
+    variable que guarda si el botón está activo y un método que cambia su aspecto según el estado
+     */
+    private boolean botonActivo = false;
+
+    private static final String TEXTO_USUARIO = "Ingrese su nombre de usuario";
+    private static final String TEXTO_CONTRASEÑA = "********";
+    private static final Color GRIS = new Color(153, 153, 153);
+
+    private void comprobarCampos() {
+        String usuario = EscritorUsuario.getText();
+        String contraseña = new String(EscritorContraseña.getPassword());
+        boolean usuarioOk = !usuario.isEmpty() && !usuario.equals(TEXTO_USUARIO);
+        boolean contraseñaOk = !contraseña.isEmpty() && !contraseña.equals(TEXTO_CONTRASEÑA);
+        setBotonActivo(usuarioOk && contraseñaOk);
+    }
+
+    /*
+    carga una fuente .ttf que está dentro del proyecto (src/fuentes)
+     */
+    private Font cargarFuente(String ruta) {
+        try (InputStream is = getClass().getResourceAsStream(ruta)) {
+            return Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.WARNING, "No se pudo cargar la fuente " + ruta, e);
+            return new Font("SansSerif", Font.PLAIN, 12); // fuente de reserva
+        }
+    }
+
+    /*
+    pone la fuente Roboto a todos los textos, manteniendo los tamaños del diseño
+     */
+    private void aplicarFuentes() {
+        Font normal = cargarFuente("/fuentes/Roboto-Regular.ttf");
+        Font negrita = cargarFuente("/fuentes/Roboto-Bold.ttf");
+
+        botonX.setFont(negrita.deriveFont(36f));
+        Inicio.setFont(negrita.deriveFont(28f));
+        Usuario.setFont(negrita.deriveFont(12f));
+        Contraseña.setFont(negrita.deriveFont(12f));
+        EscritorUsuario.setFont(normal.deriveFont(14f));
+        EscritorContraseña.setFont(normal.deriveFont(14f));
+        BotonInicioOpaco.setFont(negrita.deriveFont(20f));
+        jLabel2.setFont(negrita.deriveFont(48f));
+        jLabel3.setFont(negrita.deriveFont(48f));
+    }
+
+    private void setBotonActivo(boolean activo) {
+        botonActivo = activo;
+        if (activo) {
+            BotonInicioOpaco.setBackground(new Color(255, 51, 102));
+            BotonInicioOpaco.setForeground(Color.WHITE);
+            BotonInicioOpaco.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        } else {
+            BotonInicioOpaco.setBackground(new Color(153, 153, 153));
+            BotonInicioOpaco.setForeground(Color.WHITE);
+            BotonInicioOpaco.setCursor(Cursor.getDefaultCursor());
+        }
+    }
 
     @Override
     public int getY() {
@@ -61,10 +128,10 @@ public class InterfazBonita extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        Panel1_pantalla = new javax.swing.JPanel();
+        Panel2_ubicacionPantalla = new javax.swing.JPanel();
+        panel3_botonX = new javax.swing.JPanel();
+        botonX = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         Inicio = new javax.swing.JLabel();
@@ -85,51 +152,55 @@ public class InterfazBonita extends javax.swing.JFrame {
         setUndecorated(true);
         setPreferredSize(new java.awt.Dimension(800, 500));
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        Panel1_pantalla.setLayout(new java.awt.BorderLayout());
 
-        jPanel2.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel2.setPreferredSize(new java.awt.Dimension(800, 50));
-        jPanel2.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+        Panel2_ubicacionPantalla.setBackground(new java.awt.Color(0, 0, 0));
+        Panel2_ubicacionPantalla.setPreferredSize(new java.awt.Dimension(800, 50));
+        Panel2_ubicacionPantalla.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
             public void mouseDragged(java.awt.event.MouseEvent evt) {
-                jPanel2MouseDragged(evt);
+                Panel2_ubicacionPantallaMouseDragged(evt);
             }
         });
-        jPanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+        Panel2_ubicacionPantalla.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
-                jPanel2MousePressed(evt);
+                Panel2_ubicacionPantallaMousePressed(evt);
             }
         });
-        jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+        Panel2_ubicacionPantalla.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
 
-        jPanel3.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel3.setOpaque(false);
-        jPanel3.setPreferredSize(new java.awt.Dimension(50, 50));
-        jPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+        panel3_botonX.setBackground(new java.awt.Color(0, 0, 0));
+        panel3_botonX.setPreferredSize(new java.awt.Dimension(50, 50));
+        panel3_botonX.setLayout(new java.awt.BorderLayout());
+
+        botonX.setBackground(new java.awt.Color(0, 0, 0));
+        botonX.setFont(new java.awt.Font("Roboto", 1, 36)); // NOI18N
+        botonX.setForeground(new java.awt.Color(255, 51, 102));
+        botonX.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        botonX.setText("X");
+        botonX.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        botonX.setOpaque(true);
+        botonX.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                botonXMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jPanel3MouseEntered(evt);
+                botonXMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jPanel3MouseExited(evt);
+                botonXMouseExited(evt);
             }
         });
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        panel3_botonX.add(botonX, java.awt.BorderLayout.CENTER);
 
-        jLabel1.setBackground(new java.awt.Color(0, 0, 0));
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 51, 102));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("X");
-        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel1MouseClicked(evt);
-            }
-        });
-        jPanel3.add(jLabel1, java.awt.BorderLayout.CENTER);
+        Panel2_ubicacionPantalla.add(panel3_botonX);
 
-        jPanel2.add(jPanel3);
-
-        jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
+        Panel1_pantalla.add(Panel2_ubicacionPantalla, java.awt.BorderLayout.PAGE_START);
 
         jPanel4.setBackground(new java.awt.Color(0, 0, 0));
         jPanel4.setLayout(new java.awt.GridLayout(1, 2));
@@ -137,7 +208,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         jPanel5.setBackground(new java.awt.Color(0, 0, 0));
         jPanel5.setLayout(new java.awt.GridBagLayout());
 
-        Inicio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Inicio.setFont(new java.awt.Font("Roboto", 1, 28)); // NOI18N
         Inicio.setForeground(new java.awt.Color(255, 51, 102));
         Inicio.setText("INICIAR SESIÓN");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -147,7 +218,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 20, 40);
         jPanel5.add(Inicio, gridBagConstraints);
 
-        Usuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Usuario.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         Usuario.setForeground(new java.awt.Color(255, 51, 102));
         Usuario.setText("USUARIO");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -157,7 +228,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 5, 40);
         jPanel5.add(Usuario, gridBagConstraints);
 
-        Contraseña.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Contraseña.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         Contraseña.setForeground(new java.awt.Color(255, 51, 102));
         Contraseña.setText("CONTRASEÑA");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -168,10 +239,23 @@ public class InterfazBonita extends javax.swing.JFrame {
         jPanel5.add(Contraseña, gridBagConstraints);
 
         EscritorUsuario.setBackground(new java.awt.Color(255, 204, 255));
-        EscritorUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        EscritorUsuario.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         EscritorUsuario.setForeground(new java.awt.Color(153, 153, 153));
         EscritorUsuario.setText("Ingrese su nombre de usuario");
         EscritorUsuario.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 5));
+        EscritorUsuario.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                EscritorUsuarioFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                EscritorUsuarioFocusLost(evt);
+            }
+        });
+        EscritorUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                EscritorUsuarioKeyReleased(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -183,10 +267,24 @@ public class InterfazBonita extends javax.swing.JFrame {
         jPanel5.add(EscritorUsuario, gridBagConstraints);
 
         EscritorContraseña.setBackground(new java.awt.Color(255, 204, 255));
-        EscritorContraseña.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        EscritorContraseña.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         EscritorContraseña.setForeground(new java.awt.Color(153, 153, 153));
-        EscritorContraseña.setText("jpassword");
+        EscritorContraseña.setText("********");
         EscritorContraseña.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 5));
+        EscritorContraseña.setEchoChar('*');
+        EscritorContraseña.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                EscritorContraseñaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                EscritorContraseñaFocusLost(evt);
+            }
+        });
+        EscritorContraseña.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                EscritorContraseñaKeyReleased(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
@@ -197,8 +295,23 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 15, 40);
         jPanel5.add(EscritorContraseña, gridBagConstraints);
 
+        BotonInicioOpaco.setBackground(new java.awt.Color(153, 153, 153));
+        BotonInicioOpaco.setFont(new java.awt.Font("Roboto", 1, 20)); // NOI18N
+        BotonInicioOpaco.setForeground(new java.awt.Color(255, 255, 255));
         BotonInicioOpaco.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        BotonInicioOpaco.setText("colorInicio");
+        BotonInicioOpaco.setText("Iniciar sesión");
+        BotonInicioOpaco.setOpaque(true);
+        BotonInicioOpaco.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BotonInicioOpacoMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                BotonInicioOpacoMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                BotonInicioOpacoMouseExited(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -208,7 +321,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(25, 40, 0, 40);
         jPanel5.add(BotonInicioOpaco, gridBagConstraints);
 
-        logo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        logo.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         logo.setForeground(new java.awt.Color(255, 51, 102));
         logo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/solo_logo_GP.png"))); // NOI18N
@@ -228,12 +341,12 @@ public class InterfazBonita extends javax.swing.JFrame {
         jPanel7.setOpaque(false);
         jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 51, 102));
         jLabel2.setText("Gamers");
         jPanel7.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 50, -1, -1));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 51, 102));
         jLabel3.setText("Paradise");
         jPanel7.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 100, -1, -1));
@@ -250,36 +363,102 @@ public class InterfazBonita extends javax.swing.JFrame {
 
         jPanel4.add(jPanel6);
 
-        jPanel1.add(jPanel4, java.awt.BorderLayout.CENTER);
+        Panel1_pantalla.add(jPanel4, java.awt.BorderLayout.CENTER);
 
-        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
+        getContentPane().add(Panel1_pantalla, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+    private void botonXMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonXMouseClicked
         this.dispose();
-    }//GEN-LAST:event_jLabel1MouseClicked
+    }//GEN-LAST:event_botonXMouseClicked
 
-    private void jPanel2MouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MouseDragged
+    private void Panel2_ubicacionPantallaMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Panel2_ubicacionPantallaMouseDragged
         int xPantalla = evt.getXOnScreen() - x;
         int yPantalla = evt.getYOnScreen() - y;
 
         this.setLocation(xPantalla, yPantalla);
-    }//GEN-LAST:event_jPanel2MouseDragged
+    }//GEN-LAST:event_Panel2_ubicacionPantallaMouseDragged
 
-    private void jPanel2MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MousePressed
+    private void Panel2_ubicacionPantallaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Panel2_ubicacionPantallaMousePressed
         x = evt.getX();
         y = evt.getY();
-    }//GEN-LAST:event_jPanel2MousePressed
+    }//GEN-LAST:event_Panel2_ubicacionPantallaMousePressed
 
-    private void jPanel3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel3MouseEntered
-        jPanel3.setBackground(java.awt.Color.WHITE);
-    }//GEN-LAST:event_jPanel3MouseEntered
+    private void botonXMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonXMouseEntered
+        botonX.setBackground(Color.WHITE);
+    }//GEN-LAST:event_botonXMouseEntered
 
-    private void jPanel3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel3MouseExited
-        jPanel3.setBackground(java.awt.Color.BLACK);
-    }//GEN-LAST:event_jPanel3MouseExited
+    private void botonXMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonXMouseExited
+        botonX.setBackground(Color.BLACK);
+    }//GEN-LAST:event_botonXMouseExited
+
+    private void BotonInicioOpacoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonInicioOpacoMouseEntered
+        if (botonActivo) {
+            BotonInicioOpaco.setBackground(Color.WHITE);
+            BotonInicioOpaco.setForeground(new Color(255, 51, 102));
+        }
+    }//GEN-LAST:event_BotonInicioOpacoMouseEntered
+
+    private void BotonInicioOpacoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonInicioOpacoMouseExited
+        if (botonActivo) {
+            BotonInicioOpaco.setBackground(new Color(255, 51, 102));
+            BotonInicioOpaco.setForeground(Color.WHITE);
+        }
+    }//GEN-LAST:event_BotonInicioOpacoMouseExited
+
+    private void EscritorUsuarioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_EscritorUsuarioFocusGained
+        if (EscritorUsuario.getText().equals(TEXTO_USUARIO)) {
+            EscritorUsuario.setText("");
+            EscritorUsuario.setForeground(Color.BLACK);
+        }
+    }//GEN-LAST:event_EscritorUsuarioFocusGained
+
+    private void EscritorUsuarioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_EscritorUsuarioFocusLost
+        if (EscritorUsuario.getText().isEmpty()) {
+            EscritorUsuario.setText(TEXTO_USUARIO);
+            EscritorUsuario.setForeground(GRIS);
+        }
+    }//GEN-LAST:event_EscritorUsuarioFocusLost
+
+    private void EscritorUsuarioKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EscritorUsuarioKeyReleased
+        comprobarCampos();
+    }//GEN-LAST:event_EscritorUsuarioKeyReleased
+
+    private void EscritorContraseñaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_EscritorContraseñaFocusGained
+        if (new String(EscritorContraseña.getPassword()).equals(TEXTO_CONTRASEÑA)) {
+            EscritorContraseña.setText("");
+            EscritorContraseña.setForeground(Color.BLACK);
+        }
+    }//GEN-LAST:event_EscritorContraseñaFocusGained
+
+    private void EscritorContraseñaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_EscritorContraseñaFocusLost
+        if (EscritorContraseña.getPassword().length == 0) {
+            EscritorContraseña.setText(TEXTO_CONTRASEÑA);
+            EscritorContraseña.setForeground(GRIS);
+        }
+    }//GEN-LAST:event_EscritorContraseñaFocusLost
+
+    private void EscritorContraseñaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_EscritorContraseñaKeyReleased
+        comprobarCampos();
+    }//GEN-LAST:event_EscritorContraseñaKeyReleased
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        jPanel5.requestFocusInWindow();
+    }//GEN-LAST:event_formWindowOpened
+
+    private void BotonInicioOpacoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonInicioOpacoMouseClicked
+        if (botonActivo) {
+            String usuario = EscritorUsuario.getText();
+            String contraseña = new String(EscritorContraseña.getPassword());
+
+            JOptionPane.showMessageDialog(this,
+                    "Datos del login:\nUsuario: " + usuario + "\nPassword: " + contraseña);
+
+            setBotonActivo(true); // devuelve el botón a rosa al cerrar la ventana emergente
+        }
+    }//GEN-LAST:event_BotonInicioOpacoMouseClicked
 
     /**
      * @param args the command line arguments
@@ -312,19 +491,19 @@ public class InterfazBonita extends javax.swing.JFrame {
     private javax.swing.JPasswordField EscritorContraseña;
     private javax.swing.JTextField EscritorUsuario;
     private javax.swing.JLabel Inicio;
+    private javax.swing.JPanel Panel1_pantalla;
+    private javax.swing.JPanel Panel2_ubicacionPantalla;
     private javax.swing.JLabel Usuario;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel botonX;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JLabel logo;
+    private javax.swing.JPanel panel3_botonX;
     // End of variables declaration//GEN-END:variables
 }
