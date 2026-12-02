@@ -26,13 +26,13 @@ public class InterfazBonita extends javax.swing.JFrame {
     public InterfazBonita() {
         initComponents();
         aplicarFuentes();
-        ImageIcon icono = (ImageIcon) jLabel4.getIcon();
+        ImageIcon icono = (ImageIcon) ImagenLateral.getIcon();
         Image imgEscalada = icono.getImage().getScaledInstance(
-                jPanel6.getWidth(),
-                jPanel6.getHeight(),
+                Panel6_imagenLateral.getWidth(),
+                Panel6_imagenLateral.getHeight(),
                 Image.SCALE_SMOOTH
         );
-        jLabel4.setIcon(new ImageIcon(imgEscalada));
+        ImagenLateral.setIcon(new ImageIcon(imgEscalada));
 
         ImageIcon iconoLogo = (ImageIcon) logo.getIcon();
         Image imgLogoEscalada = iconoLogo.getImage().getScaledInstance(
@@ -91,8 +91,8 @@ public class InterfazBonita extends javax.swing.JFrame {
         EscritorUsuario.setFont(normal.deriveFont(14f));
         EscritorContraseña.setFont(normal.deriveFont(14f));
         BotonInicioOpaco.setFont(negrita.deriveFont(20f));
-        jLabel2.setFont(negrita.deriveFont(48f));
-        jLabel3.setFont(negrita.deriveFont(48f));
+        TituloGamers.setFont(negrita.deriveFont(48f));
+        TituloParadise.setFont(negrita.deriveFont(48f));
     }
 
     private void setBotonActivo(boolean activo) {
@@ -132,8 +132,8 @@ public class InterfazBonita extends javax.swing.JFrame {
         Panel2_ubicacionPantalla = new javax.swing.JPanel();
         panel3_botonX = new javax.swing.JPanel();
         botonX = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
+        Panel4_contenido = new javax.swing.JPanel();
+        Panel5_formulario = new javax.swing.JPanel();
         Inicio = new javax.swing.JLabel();
         Usuario = new javax.swing.JLabel();
         Contraseña = new javax.swing.JLabel();
@@ -141,12 +141,12 @@ public class InterfazBonita extends javax.swing.JFrame {
         EscritorContraseña = new javax.swing.JPasswordField();
         BotonInicioOpaco = new javax.swing.JLabel();
         logo = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        jPanel7 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
+        Panel6_imagenLateral = new javax.swing.JPanel();
+        Panel7_titulo = new javax.swing.JPanel();
+        TituloGamers = new javax.swing.JLabel();
+        TituloParadise = new javax.swing.JLabel();
+        Panel8_fondoImagen = new javax.swing.JPanel();
+        ImagenLateral = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
@@ -202,11 +202,11 @@ public class InterfazBonita extends javax.swing.JFrame {
 
         Panel1_pantalla.add(Panel2_ubicacionPantalla, java.awt.BorderLayout.PAGE_START);
 
-        jPanel4.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel4.setLayout(new java.awt.GridLayout(1, 2));
+        Panel4_contenido.setBackground(new java.awt.Color(0, 0, 0));
+        Panel4_contenido.setLayout(new java.awt.GridLayout(1, 2));
 
-        jPanel5.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel5.setLayout(new java.awt.GridBagLayout());
+        Panel5_formulario.setBackground(new java.awt.Color(0, 0, 0));
+        Panel5_formulario.setLayout(new java.awt.GridBagLayout());
 
         Inicio.setFont(new java.awt.Font("Roboto", 1, 28)); // NOI18N
         Inicio.setForeground(new java.awt.Color(255, 51, 102));
@@ -216,7 +216,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 20, 40);
-        jPanel5.add(Inicio, gridBagConstraints);
+        Panel5_formulario.add(Inicio, gridBagConstraints);
 
         Usuario.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         Usuario.setForeground(new java.awt.Color(255, 51, 102));
@@ -226,7 +226,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.gridy = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 5, 40);
-        jPanel5.add(Usuario, gridBagConstraints);
+        Panel5_formulario.add(Usuario, gridBagConstraints);
 
         Contraseña.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         Contraseña.setForeground(new java.awt.Color(255, 51, 102));
@@ -236,7 +236,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 5, 40);
-        jPanel5.add(Contraseña, gridBagConstraints);
+        Panel5_formulario.add(Contraseña, gridBagConstraints);
 
         EscritorUsuario.setBackground(new java.awt.Color(255, 204, 255));
         EscritorUsuario.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
@@ -264,7 +264,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 15, 40);
-        jPanel5.add(EscritorUsuario, gridBagConstraints);
+        Panel5_formulario.add(EscritorUsuario, gridBagConstraints);
 
         EscritorContraseña.setBackground(new java.awt.Color(255, 204, 255));
         EscritorContraseña.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
@@ -293,7 +293,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 15, 40);
-        jPanel5.add(EscritorContraseña, gridBagConstraints);
+        Panel5_formulario.add(EscritorContraseña, gridBagConstraints);
 
         BotonInicioOpaco.setBackground(new java.awt.Color(153, 153, 153));
         BotonInicioOpaco.setFont(new java.awt.Font("Roboto", 1, 20)); // NOI18N
@@ -319,7 +319,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints.ipady = 16;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(25, 40, 0, 40);
-        jPanel5.add(BotonInicioOpaco, gridBagConstraints);
+        Panel5_formulario.add(BotonInicioOpaco, gridBagConstraints);
 
         logo.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         logo.setForeground(new java.awt.Color(255, 51, 102));
@@ -331,39 +331,41 @@ public class InterfazBonita extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 40, 20, 40);
-        jPanel5.add(logo, gridBagConstraints);
+        Panel5_formulario.add(logo, gridBagConstraints);
 
-        jPanel4.add(jPanel5);
+        Panel4_contenido.add(Panel5_formulario);
 
-        jPanel6.setBackground(new java.awt.Color(51, 255, 204));
-        jPanel6.setLayout(new javax.swing.OverlayLayout(jPanel6));
+        Panel6_imagenLateral.setBackground(new java.awt.Color(51, 255, 204));
+        Panel6_imagenLateral.setLayout(new javax.swing.OverlayLayout(Panel6_imagenLateral));
 
-        jPanel7.setOpaque(false);
-        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        Panel7_titulo.setAlignmentX(0.5F);
+        Panel7_titulo.setAlignmentY(0.5F);
+        Panel7_titulo.setOpaque(false);
+        Panel7_titulo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 51, 102));
-        jLabel2.setText("Gamers");
-        jPanel7.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 50, -1, -1));
+        TituloGamers.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
+        TituloGamers.setForeground(new java.awt.Color(255, 51, 102));
+        TituloGamers.setText("Gamers");
+        Panel7_titulo.add(TituloGamers, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 50, -1, -1));
 
-        jLabel3.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 51, 102));
-        jLabel3.setText("Paradise");
-        jPanel7.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 100, -1, -1));
+        TituloParadise.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
+        TituloParadise.setForeground(new java.awt.Color(255, 51, 102));
+        TituloParadise.setText("Paradise");
+        Panel7_titulo.add(TituloParadise, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 100, -1, -1));
 
-        jPanel6.add(jPanel7);
+        Panel6_imagenLateral.add(Panel7_titulo);
 
-        jPanel8.setLayout(new java.awt.BorderLayout());
+        Panel8_fondoImagen.setLayout(new java.awt.BorderLayout());
 
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imagen_lateral_original.png"))); // NOI18N
-        jPanel8.add(jLabel4, java.awt.BorderLayout.CENTER);
+        ImagenLateral.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ImagenLateral.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imagen_lateral_original.png"))); // NOI18N
+        Panel8_fondoImagen.add(ImagenLateral, java.awt.BorderLayout.CENTER);
 
-        jPanel6.add(jPanel8);
+        Panel6_imagenLateral.add(Panel8_fondoImagen);
 
-        jPanel4.add(jPanel6);
+        Panel4_contenido.add(Panel6_imagenLateral);
 
-        Panel1_pantalla.add(jPanel4, java.awt.BorderLayout.CENTER);
+        Panel1_pantalla.add(Panel4_contenido, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(Panel1_pantalla, java.awt.BorderLayout.CENTER);
 
@@ -445,7 +447,7 @@ public class InterfazBonita extends javax.swing.JFrame {
     }//GEN-LAST:event_EscritorContraseñaKeyReleased
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        jPanel5.requestFocusInWindow();
+        Panel5_formulario.requestFocusInWindow();
     }//GEN-LAST:event_formWindowOpened
 
     private void BotonInicioOpacoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonInicioOpacoMouseClicked
@@ -495,14 +497,14 @@ public class InterfazBonita extends javax.swing.JFrame {
     private javax.swing.JPanel Panel2_ubicacionPantalla;
     private javax.swing.JLabel Usuario;
     private javax.swing.JLabel botonX;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
+    private javax.swing.JLabel TituloGamers;
+    private javax.swing.JLabel TituloParadise;
+    private javax.swing.JLabel ImagenLateral;
+    private javax.swing.JPanel Panel4_contenido;
+    private javax.swing.JPanel Panel5_formulario;
+    private javax.swing.JPanel Panel6_imagenLateral;
+    private javax.swing.JPanel Panel7_titulo;
+    private javax.swing.JPanel Panel8_fondoImagen;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel panel3_botonX;
     // End of variables declaration//GEN-END:variables
