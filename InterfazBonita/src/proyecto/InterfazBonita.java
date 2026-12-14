@@ -492,19 +492,19 @@ public class InterfazBonita extends javax.swing.JFrame {
     private javax.swing.JLabel Contraseña;
     private javax.swing.JPasswordField EscritorContraseña;
     private javax.swing.JTextField EscritorUsuario;
+    private javax.swing.JLabel ImagenLateral;
     private javax.swing.JLabel Inicio;
     private javax.swing.JPanel Panel1_pantalla;
     private javax.swing.JPanel Panel2_ubicacionPantalla;
-    private javax.swing.JLabel Usuario;
-    private javax.swing.JLabel botonX;
-    private javax.swing.JLabel TituloGamers;
-    private javax.swing.JLabel TituloParadise;
-    private javax.swing.JLabel ImagenLateral;
     private javax.swing.JPanel Panel4_contenido;
     private javax.swing.JPanel Panel5_formulario;
     private javax.swing.JPanel Panel6_imagenLateral;
     private javax.swing.JPanel Panel7_titulo;
     private javax.swing.JPanel Panel8_fondoImagen;
+    private javax.swing.JLabel TituloGamers;
+    private javax.swing.JLabel TituloParadise;
+    private javax.swing.JLabel Usuario;
+    private javax.swing.JLabel botonX;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel panel3_botonX;
     // End of variables declaration//GEN-END:variables

@@ -373,7 +373,7 @@
               </SubComponents>
               <LayoutCode>
                 <CodeStatement>
-                  <CodeExpression id="1_jPanel6">
+                  <CodeExpression id="1_Panel6_imagenLateral">
                     <CodeVariable name="Panel6_imagenLateral" type="8194" declaredType="javax.swing.JPanel"/>
                     <ExpressionOrigin>
                       <ExpressionProvider type="ComponentRef">
@@ -391,7 +391,7 @@
                           <CodeConstructor class="javax.swing.OverlayLayout" parameterTypes="java.awt.Container"/>
                         </ExpressionProvider>
                         <Parameters>
-                          <CodeExpression id="1_jPanel6"/>
+                          <CodeExpression id="1_Panel6_imagenLateral"/>
                         </Parameters>
                       </ExpressionOrigin>
                     </CodeExpression>
