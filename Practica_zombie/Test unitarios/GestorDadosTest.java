@@ -1,4 +1,7 @@
 import org.junit.jupiter.api.Test;
+
+import java.util.Random;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GestorDadosTest {
@@ -17,11 +20,19 @@ class GestorDadosTest {
 
     @Test
     void numeroAleatorio() {
-        GestorDados gestor = new GestorDados();
-
         int limite = 10;
+        // numeroAleatorio permite el 0 y excluye el límite superior.
+        Random random = new Random() {
+            @Override
+            public int nextInt(int bound) {
+                assertEquals(limite, bound);
+                return 0;
+            }
+        };
+        GestorDados gestor = new GestorDados(random);
         int resultado = gestor.numeroAleatorio(limite);
 
-        assertTrue(resultado >= 1 && resultado <= limite, "El número aleatorio debe estar dentro del límite");
+        assertTrue(resultado >= 0 && resultado < limite, "El número debe estar entre 0 y límite - 1");
+        assertEquals(0, resultado);
     }
 }

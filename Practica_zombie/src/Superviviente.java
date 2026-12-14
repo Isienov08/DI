@@ -17,7 +17,7 @@ public class Superviviente extends Personaje {
         -cada proteccion daño -1
 
     X ataque del superviviente
-        -lanzo el dado de numero de caras igual al ataque+armas
+        -lanzo el dado con caras iguales al ataque base y sumo las armas al resultado
     X recibir daño
         -recibe el ataque (parametro)
         -por cada proteccion 1-daño
@@ -88,8 +88,8 @@ public class Superviviente extends Personaje {
 
     @Override
     public int ataca(GestorDados dados) {
-        int ataque = getAtaque() + this.armas;
-        return dados.tirarDado(ataque);
+        // Las armas se suman al resultado de la tirada, no aumentan las caras del dado.
+        return dados.tirarDado(getAtaque()) + armas;
     }
 
     @Override
